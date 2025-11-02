@@ -131,6 +131,7 @@ def upload_results():
 def cleanup_and_shutdown():
     print("🧹 Cleaning up containers...")
     subprocess.run(["docker-compose", "down"])
+    os.remove("docker-copose.yml")
     for item in os.listdir(WORK_DIR):
         path = os.path.join(WORK_DIR, item)
         if item.endswith(".blend"):
