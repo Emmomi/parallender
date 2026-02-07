@@ -44,7 +44,7 @@ def get_frame_range():
         "&& ln -s /opt/blender/blender /usr/local/bin/blender "
         f"&& rm blender-{BLENDER_VERSION}-linux-x64.tar.xz "
         "&& apt-get clean && rm -rf /var/lib/apt/lists/* "
-        '&& blender -b /work/test_scene.blend --python-expr "import bpy; '
+        '&& blender -b /work/{BLEND_FILE} --python-expr "import bpy; '
         "print(f'{bpy.context.scene.frame_start}→{bpy.context.scene.frame_end}')\"",
     ]
     result = subprocess.run(cmd, check=True, capture_output=True, encoding="utf-8")
